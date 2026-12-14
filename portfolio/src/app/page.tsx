@@ -14,7 +14,8 @@ const structuredData = {
   '@type': 'Person',
   name: 'Ayush Maniar',
   url: 'https://ayushmaniar.github.io',
-  jobTitle: 'AI Researcher',
+  jobTitle: 'Research Scientist',
+  worksFor: 'Riot Games',
   alumniOf: ['Indian Institute of Technology Madras', 'University of California San Diego'],
   sameAs: ['https://github.com/ayushmaniar', 'https://www.linkedin.com/in/ayush-maniar', 'https://x.com/AyushManiar'],
 };
@@ -28,7 +29,7 @@ export default function Home() {
       <header className="intro">
         <div>
           <h1>Ayush Maniar</h1>
-          <p className="lede">I work on AI agents: how they reason, and how several of them can work together. I also build tools that let these models do useful things on a real computer.</p>
+          <p className="lede">I&apos;m a research scientist at Riot Games, working on AI agents: how they reason, how several of them work together, and lately how they can playtest games. I also build tools that let these models do useful things on a real computer.</p>
           <nav aria-label="Elsewhere" className="links">
             {links.map((link) => (
               <a key={link.label} href={link.url} {...external(link.url)}>{link.label}</a>
@@ -48,6 +49,10 @@ export default function Home() {
         <h2 id="research">Research and projects</h2>
         {projects.map((project) => (
           <article key={project.id} className="project">
+            <a href={project.imageLink} className="shot" {...external(project.imageLink)}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={project.image} alt={project.imageAlt} loading="lazy" />
+            </a>
             <h3>
               {project.title}
               {project.note && <span className="note">{project.note}</span>}
@@ -65,8 +70,22 @@ export default function Home() {
 
       <section aria-labelledby="small">
         <h2 id="small">Smaller things</h2>
+        <ul className="small-cards">
+          {smallProjects.filter((project) => project.image).map((project) => (
+            <li key={project.url}>
+              <a href={project.url} className="shot" {...external(project.url)} tabIndex={-1}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={project.image} alt={project.imageAlt ?? ''} loading="lazy" />
+              </a>
+              <div>
+                <a href={project.url} className="name" {...external(project.url)}>{project.name}</a>
+                <p>{project.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
         <ul className="small-list">
-          {smallProjects.map((project) => (
+          {smallProjects.filter((project) => !project.image).map((project) => (
             <li key={project.url}>
               <a href={project.url} {...external(project.url)}>{project.name}</a>
               <span> — {project.description}</span>

@@ -157,6 +157,54 @@ pre {
   line-height: 1.5;
 }
 
+.shot {
+  display: block;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--code-bg);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: opacity 0.15s;
+}
+
+.shot:hover img {
+  opacity: 0.9;
+}
+
+.project .shot {
+  margin-bottom: 1rem;
+}
+
+.small-cards {
+  margin-bottom: 1.5rem;
+}
+
+.small-cards li {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.small-cards li + li {
+  margin-top: 1.25rem;
+}
+
+.small-cards .name {
+  font-weight: 600;
+}
+
+.small-cards p {
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
 .small-list li + li {
   margin-top: 0.5rem;
 }
@@ -203,6 +251,11 @@ pre {
   .portrait {
     width: 5rem;
     height: 5rem;
+  }
+
+  .small-cards li {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
   }
 
   .experience > div {

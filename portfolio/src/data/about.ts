@@ -11,13 +11,14 @@ export interface AboutData {
 
 export const aboutData: AboutData = {
     paragraphs: [
-        "I'm doing a Master's in Computer Science at UC San Diego, specializing in AI. Most of my research is about AI agents, and especially about how several agents can reason and work together. Some of that work was accepted at NeurIPS 2025.",
-        "In summer 2025 I was a Research Scientist Intern in Generative AI at Riot Games. I built a story-writing engine with two cooperating agents, a pipeline that turns stories into code for game quests, and a multimodal comic book generator. Before UCSD I spent three years as a data scientist at Walmart Global Tech (Sam's Club), working on transit-time forecasting (patented), delivery-delay prediction and optimization with mixed-integer programming.",
-        "At IIT Madras I co-founded Eye In The Sky, a small computer-vision startup that used drones for disaster response. We won Microsoft Codefundo++ 2019 and a Microsoft AI for Earth grant. Outside work I like games, AR and bioinformatics.",
+        "I'm a Research Scientist in Generative AI at Riot Games. Right now I work on agents that playtest games: they explore a game they have never seen, finish its quests, and file bug reports for what they run into. Our first paper on this came out in November 2026.",
+        "Before that I did a Master's in Computer Science at UC San Diego (AI specialization, 2024–2026). My research there was about how several LLM agents can reason and work together, and it was accepted at NeurIPS 2025. I also interned at Riot in summer 2025, building a two-agent story-writing engine, a pipeline that turns stories into code for game quests, and a comic book generator for Valorant match reports.",
+        "Earlier I spent three years as a data scientist at Walmart Global Tech (Sam's Club), working on transit-time forecasting (patented), delivery-delay prediction and optimization with mixed-integer programming. At IIT Madras I co-founded Eye In The Sky, a small computer-vision startup that used drones for disaster response; we won Microsoft Codefundo++ 2019 and a Microsoft AI for Earth grant.",
     ],
     experience: [
+        { years: '2026–', organization: 'Riot Games', role: 'Research Scientist, Generative AI' },
         { years: '2025', organization: 'Riot Games', role: 'Research Scientist Intern, Generative AI' },
-        { years: '2024–', organization: 'UC San Diego', role: 'MS, Computer Science (AI)' },
+        { years: '2024–26', organization: 'UC San Diego', role: 'MS, Computer Science (AI)' },
         { years: '2021–24', organization: 'Walmart Global Tech', role: 'Data Scientist III' },
         { years: '2019', organization: 'HyperVerge', role: 'Intern' },
         { years: '2017–21', organization: 'IIT Madras', role: 'B.Tech, Electrical Engineering' },
