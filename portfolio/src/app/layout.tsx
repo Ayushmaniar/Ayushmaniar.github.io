@@ -1,28 +1,28 @@
-import { Inter } from 'next/font/google';
+import { Newsreader } from 'next/font/google';
 import type { Metadata } from 'next';
-import ThemeProvider from '@/components/ThemeProvider';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'] });
+const serif = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], display: 'swap' });
+
+const description = 'Ayush Maniar works on AI agents, multi-agent reasoning, and tools that let models do useful things on a computer.';
 
 export const metadata: Metadata = {
-  title: 'Ayush Maniar | AI Researcher & Builder',
-  description: 'Ayush Maniar is an AI researcher and builder working on multi-agent systems, agentic tools, and creative AI.',
-  keywords: ['Ayush Maniar', 'AI researcher', 'multi-agent systems', 'agentic AI', 'PowerPoint MCP'],
+  title: 'Ayush Maniar',
+  description,
   authors: [{ name: 'Ayush Maniar' }],
   metadataBase: new URL('https://ayushmaniar.github.io'),
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Ayush Maniar | AI Researcher & Builder',
-    description: 'Multi-agent systems, agentic tools, and creative AI.',
+    title: 'Ayush Maniar',
+    description,
     url: 'https://ayushmaniar.github.io',
     siteName: 'Ayush Maniar',
     type: 'website',
   },
   twitter: {
     card: 'summary',
-    title: 'Ayush Maniar | AI Researcher & Builder',
-    description: 'Multi-agent systems, agentic tools, and creative AI.',
+    title: 'Ayush Maniar',
+    description,
   },
 };
 
@@ -32,12 +32,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} bg-white dark:bg-black text-black dark:text-white transition-colors duration-300 min-h-screen relative`}>
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
-      </body>
+    <html lang="en">
+      <body className={serif.className}>{children}</body>
     </html>
   );
 }

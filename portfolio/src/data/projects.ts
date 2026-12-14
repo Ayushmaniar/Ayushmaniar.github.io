@@ -1,128 +1,75 @@
-export interface RealWorkflow {
-    id: string;
-    title: string;
-    description: string;
-}
-
 export interface ProjectLink {
     label: string;
     url: string;
-    iconType: 'github' | 'paper' | 'demo';
-}
-
-export interface ProjectFeature {
-    title: string;
-    description: string;
-    code?: string;
 }
 
 export interface Project {
     id: string;
     title: string;
-    badge: string | null;
-    youtubeId: string;
-    paragraphs: string[];
-    tags: string[];
+    note?: string;
+    description: string[];
+    code?: string;
     links: ProjectLink[];
-    features?: ProjectFeature[];
-    workflows?: RealWorkflow[];
+}
+
+export interface SmallProject {
+    name: string;
+    url: string;
+    description: string;
 }
 
 export const projects: Project[] = [
     {
-        id: "mindcraft-embodied-reasoning",
-        title: "Collaborating Action by Action: A Multi-agent LLM Framework for Embodied Reasoning",
-        badge: "NeurIPS 2025",
-        youtubeId: "jFIWlEv6ZXo",
-        paragraphs: [
-            "This research project, conducted as part of my MS Research under Prof. Lianhui Qin at UC San Diego, explores multi-agent collaboration in complex environments like Minecraft. The work has been accepted at NeurIPS 2025.",
-            "The framework enables multiple AI agents to reason, plan, and work together through peer-peer collaboration tasks that test different aspects of collaborative reasoning such as sharing resources, skill sets, expertise, and information. We leveraged the efficient function calling abilities of LLMs to ground the agents in the world of Minecraft by creating custom tools, and conducted comparative evaluations of contemporary language models, highlighting success rates across tasks and providing insights into multi-agent collaboration efficiencies."
-        ],
-        tags: [
-            "AI Agents",
-            "Multi-agent Systems",
-            "Embodied AI",
-            "Minecraft"
+        id: 'mindcraft-embodied-reasoning',
+        title: 'Collaborating Action by Action: A Multi-agent LLM Framework for Embodied Reasoning',
+        note: 'NeurIPS 2025',
+        description: [
+            'My MS research with Prof. Lianhui Qin at UCSD. We put several LLM agents in Minecraft and gave them tasks they can only finish together: sharing resources, splitting up skills, passing along information. The agents act through custom function-calling tools, and we compare how well current models collaborate across the tasks.',
         ],
         links: [
-            {
-                label: "GitHub",
-                url: "https://github.com/kolbytn/mindcraft",
-                iconType: "github"
-            },
-            {
-                label: "Paper",
-                url: "https://arxiv.org/abs/2504.17950",
-                iconType: "paper"
-            }
-        ]
+            { label: 'Paper', url: 'https://arxiv.org/abs/2504.17950' },
+            { label: 'Code', url: 'https://github.com/kolbytn/mindcraft' },
+            { label: 'Video', url: 'https://youtu.be/jFIWlEv6ZXo' },
+        ],
     },
     {
-        id: "powerpoint-mcp-server",
-        title: "Open Source PowerPoint MCP Server",
-        badge: null,
-        youtubeId: "5p24Vr36py8",
-        paragraphs: [
-            "A powerful Model Context Protocol (MCP) server for PowerPoint automation that enables AI assistants like Claude to create, read, and edit presentations in real-time. Features template-first design, bidirectional COM automation, LaTeX equation rendering, HTML-style formatting, and controllable animations. Unlike write-only libraries, this provides true real-time editing capabilities with multimodal slide analysis."
+        id: 'powerpoint-mcp-server',
+        title: 'PowerPoint MCP server',
+        description: [
+            'An open-source MCP server that lets AI assistants like Claude read and edit a PowerPoint deck while it is open. It works with existing templates, renders LaTeX equations, handles formatting and animations, and can look at slides as images as well as text.',
         ],
-        tags: [
-            "MCP Server",
-            "AI Automation",
-            "PowerPoint",
-            "COM Automation"
-        ],
-        features: [
-            { title: 'Template-first design', description: 'Works seamlessly with corporate templates.' },
-            { title: 'Bidirectional & real-time', description: 'Read and edit existing presentations without closing them.' },
-            { title: 'Multimodal slide analysis', description: 'Visual screenshots plus detailed text, chart, and table extraction.' },
-            { title: 'LaTeX rendering', description: 'Built-in support for scientific equations and formulas.' },
-            { title: 'HTML-style formatting', description: 'Bold, italic, colors, and bullets that render reliably.' },
-            { title: 'Animations', description: 'Controllable PowerPoint animations with progressive disclosure.' },
-            { title: 'One-line install', description: 'Install the server with:', code: 'claude mcp add powerpoint -- uvx powerpoint-mcp' }
-        ],
-        workflows: [
-            {
-                id: "wf-1",
-                title: "Research + Create",
-                description: "Researches topics and builds decks with citations automatically."
-            },
-            {
-                id: "wf-2",
-                title: "Data Analysis + Visualization",
-                description: "Analyzes datasets and creates free-form Python plots directly on slides."
-            },
-            {
-                id: "wf-3",
-                title: "Codebase Documentation",
-                description: "Reads local files to understand structure and generates architecture presentations."
-            },
-            {
-                id: "wf-4",
-                title: "Template-Driven Decks",
-                description: "Populates corporate templates with data from CSVs or other sources."
-            },
-            {
-                id: "wf-5",
-                title: "Academic LaTeX Heavy",
-                description: "Creates lecture slides with complex mathematical equations rendered via LaTeX."
-            },
-            {
-                id: "wf-6",
-                title: "Interactive Learning",
-                description: "Turns presentations into interactive tutors that explain slides and quiz users."
-            }
-        ],
+        code: 'claude mcp add powerpoint -- uvx powerpoint-mcp',
         links: [
-            {
-                label: "GitHub",
-                url: "https://github.com/Ayushmaniar/powerpoint-mcp",
-                iconType: "github"
-            },
-            {
-                label: "Demo Video",
-                url: "https://youtu.be/5p24Vr36py8",
-                iconType: "demo"
-            }
-        ]
-    }
+            { label: 'Code', url: 'https://github.com/Ayushmaniar/powerpoint-mcp' },
+            { label: 'Video', url: 'https://youtu.be/5p24Vr36py8' },
+        ],
+    },
+];
+
+export const smallProjects: SmallProject[] = [
+    {
+        name: 'Jev',
+        url: 'https://github.com/Ayushmaniar/jev-voice-computer-use',
+        description: 'Hold a key, say what you want, and it operates your apps.',
+    },
+    {
+        name: 'Glimpse',
+        url: 'https://github.com/Ayushmaniar/glimpse',
+        description: 'Search your Windows PC by meaning, locally, with a multimodal model.',
+    },
+    {
+        name: '3D accurate hands',
+        url: 'https://github.com/Ayushmaniar/3d-accurate-hands',
+        description: 'Anatomically constrained 3D hands that agents can pose, for code-made video.',
+    },
+    {
+        name: 'Claude explainer skills',
+        url: 'https://github.com/Ayushmaniar/claude-explainer-skills',
+        description: 'Hand-drawn whiteboard explainer videos and free local text-to-speech for Claude Code.',
+    },
+    {
+        name: 'Claude mods',
+        url: 'https://github.com/Ayushmaniar/claude-mods',
+        description: 'A context-window bar and download progress bars for Claude Code.',
+    },
 ];
