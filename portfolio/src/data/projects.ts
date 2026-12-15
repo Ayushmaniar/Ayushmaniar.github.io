@@ -74,7 +74,7 @@ export const projects: Project[] = [
 
 export const smallProjects: SmallProject[] = [
     {
-        name: 'Jev',
+        name: 'Jev voice computer use',
         url: 'https://github.com/Ayushmaniar/jev-voice-computer-use',
         description: 'Hold a key, say what you want, and it operates your apps.',
         image: '/projects/jev.webp',
@@ -97,7 +97,9 @@ export const smallProjects: SmallProject[] = [
     {
         name: 'Claude explainer skills',
         url: 'https://github.com/Ayushmaniar/claude-explainer-skills',
-        description: 'Hand-drawn whiteboard explainer videos and free local text-to-speech for Claude Code.',
+        description: 'Claude Code skills that make narrated, hand-drawn whiteboard explainer videos, with free local text-to-speech.',
+        image: '/projects/explainer.webp',
+        imageAlt: 'A frame from a whiteboard explainer about multi-head attention',
     },
     {
         name: 'Claude mods',
