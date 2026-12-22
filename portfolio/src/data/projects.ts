@@ -32,7 +32,7 @@ export const projects: Project[] = [
         imageAlt: 'The Buddy agent talking to the mayor in the 3D RPG it was tested on',
         imageLink: 'https://arxiv.org/abs/2611.31570',
         description: [
-            'With Eryk Banatt at Riot Games (equal contribution). Buddy is a playtesting agent built only from off-the-shelf LLMs and coding-agent harnesses, with no training and no walkthrough. Dropped into a 3D RPG it has never seen, it explores and finishes the whole main quest, in runs of 45 minutes or more at a median cost of $0.69.',
+            'With Eryk Banatt at Riot Games (equal contribution). Buddy is a playtesting agent built only from off-the-shelf LLMs and coding-agent harnesses, with no training and no walkthrough. Dropped into a 3D RPG it has never seen, it explored and finished the whole main quest in 12 of 14 runs. The median finished run took 34 minutes and the longest 155, and four of the five models had a median cost under $1 per run.',
             'We also built BugGym, 48 quest families with and without planted bugs, to measure how well agents notice defects and file bug tickets. Successful runs are turned into scripted task networks for regression testing.',
         ],
         links: [
@@ -42,15 +42,17 @@ export const projects: Project[] = [
     {
         id: 'mindcraft-embodied-reasoning',
         title: 'Collaborating Action by Action: A Multi-agent LLM Framework for Embodied Reasoning',
-        note: 'NeurIPS 2025',
+        note: 'arXiv 2025',
         image: '/projects/mindcraft.webp',
         imageAlt: 'Title card of the Mindcraft collaboration video',
         imageLink: 'https://youtu.be/jFIWlEv6ZXo',
         description: [
             'My MS research with Prof. Lianhui Qin at UCSD. We put several LLM agents in Minecraft and gave them tasks they can only finish together: sharing resources, splitting up skills, passing along information. The agents act through custom function-calling tools, and we compare how well current models collaborate across the tasks.',
+            'A related paper, “Blocks, Bots, and Bottlenecks: Studying Real-time and Adaptive Multi-Agent LLM Collaboration”, was a poster at the LAW workshop at NeurIPS 2025.',
         ],
         links: [
             { label: 'Paper', url: 'https://arxiv.org/abs/2504.17950' },
+            { label: 'Workshop poster', url: 'https://neurips.cc/virtual/2025/137194' },
             { label: 'Code', url: 'https://github.com/kolbytn/mindcraft' },
             { label: 'Video', url: 'https://youtu.be/jFIWlEv6ZXo' },
         ],
